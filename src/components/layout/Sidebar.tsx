@@ -7,15 +7,12 @@ const NAV_MAIN = [
   { href: '/', label: 'Dashboard', icon: <GridIcon /> },
   { href: '/clients', label: 'Clients', icon: <UsersIcon /> },
   { href: '/listings', label: 'Listings', icon: <HomeIcon /> },
-  { href: '/analytics', label: 'Analytics', icon: <BarIcon /> },
-  { href: '/messages', label: 'Messages', icon: <ChatIcon />, badge: 3, badgeColor: 'bg-red-500' },
+  { href: '/finance', label: 'Finance', icon: <BarIcon /> },
   { href: '/tickets', label: 'Tickets', icon: <TicketIcon />, badge: 8, badgeColor: 'bg-amber-400 text-black' },
 ]
 
 const NAV_DIGITAL = [
-  { href: '/course', label: 'Hostflow Course', icon: <PulseIcon /> },
-  { href: '/community', label: 'Community', icon: <CommunityIcon /> },
-  { href: '/ads', label: 'Ads Pipeline', icon: <GlobeIcon /> },
+  { href: '/leads', label: 'Leads Pipeline', icon: <PulseIcon /> },
 ]
 
 export default function Sidebar() {

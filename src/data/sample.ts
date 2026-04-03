@@ -1,4 +1,4 @@
-import { ClientRow, ActionItem } from '@/types'
+import { ClientRow, ActionItem, Task, LeadEntry, Listing } from '@/types'
 
 export const SAMPLE_DATA: ClientRow[] = [
   // April 2026
@@ -49,10 +49,49 @@ export const ACTION_ITEMS: ActionItem[] = [
   { id: '8', priority: 'amber', text: 'Danny last-minute discount campaign to fill gaps', meta: 'This week · Ops', client: 'Danny' },
 ]
 
-export const DIGITAL_PIPELINE: ActionItem[] = [
-  { id: 'd1', priority: 'green', text: 'Landing page + SOP pack live', meta: 'Completed' },
-  { id: 'd2', priority: 'amber', text: 'Masterclass build in progress', meta: 'Due Apr 7' },
-  { id: 'd3', priority: 'amber', text: 'Facebook Group launch', meta: 'This week' },
-  { id: 'd4', priority: 'grey', text: 'Meta ads go live', meta: 'Due Apr 11' },
-  { id: 'd5', priority: 'grey', text: 'Community onboarding flow', meta: 'Due Apr 20' },
+export const DEFAULT_TASKS: Task[] = [
+  { id: 't1', title: 'Lock down listing permissions', description: 'Random edits detected across multiple listings — audit and restrict access immediately.', priority: 'urgent', status: 'todo', deadline: '2026-04-04T09:00:00', assignee: 'Josh', client: 'All', createdAt: '2026-04-02T10:00:00', updatedAt: '2026-04-02T10:00:00' },
+  { id: 't2', title: 'Onboard Andy + Joe new units', description: 'Two new units in Chiang Mai. Complete listing setup, photography, and pricing.', priority: 'high', status: 'in-progress', deadline: '2026-04-30T18:00:00', assignee: 'Josh', client: 'Andy, Joe', createdAt: '2026-04-01T09:00:00', updatedAt: '2026-04-02T14:00:00' },
+  { id: 't3', title: 'Find cleaner for Zareen Rayong', description: 'New unit launching — need to source and vet a reliable cleaning provider in Rayong.', priority: 'high', status: 'in-progress', deadline: '2026-04-07T18:00:00', assignee: 'Ops', client: 'Zareen', createdAt: '2026-03-29T10:00:00', updatedAt: '2026-04-01T12:00:00' },
+  { id: 't4', title: 'Meeth listing and pricing audit', description: 'Below goal 3 months running. Full audit of listing copy, photos, and pricing strategy.', priority: 'urgent', status: 'todo', deadline: '2026-04-05T18:00:00', assignee: 'Josh', client: 'Meeth', createdAt: '2026-04-02T08:00:00', updatedAt: '2026-04-02T08:00:00' },
+  { id: 't5', title: 'Pati 3rd unit expansion discussion', description: 'Top-rated client interested in adding a third unit. Schedule call to discuss terms.', priority: 'medium', status: 'todo', deadline: '2026-04-15T12:00:00', assignee: 'Josh', client: 'Pati', createdAt: '2026-04-01T10:00:00', updatedAt: '2026-04-01T10:00:00' },
+  { id: 't6', title: 'Danny discount campaign', description: 'Create and launch last-minute discount campaign to fill low-season gaps.', priority: 'medium', status: 'todo', deadline: '2026-04-08T18:00:00', assignee: 'Ops', client: 'Danny', createdAt: '2026-04-01T11:00:00', updatedAt: '2026-04-01T11:00:00' },
+  { id: 't7', title: 'Ella review push campaign', description: 'Send automated guest review reminders for all recent stays.', priority: 'low', status: 'todo', deadline: '2026-04-10T18:00:00', assignee: 'Ops', client: 'Ella', createdAt: '2026-03-28T10:00:00', updatedAt: '2026-03-28T10:00:00' },
+  { id: 't8', title: 'CAD Q2 summary report', description: 'Prepare quarterly performance summary for CAD portfolio.', priority: 'low', status: 'todo', deadline: '2026-04-20T18:00:00', assignee: 'Josh', client: 'CAD', createdAt: '2026-03-27T10:00:00', updatedAt: '2026-03-27T10:00:00' },
+  { id: 't9', title: 'Bebie listing optimisation', description: 'Optimise listing title, description, and pricing for newly onboarded unit.', priority: 'medium', status: 'in-progress', deadline: '2026-04-06T18:00:00', assignee: 'Ops', client: 'Bebie', createdAt: '2026-04-01T09:00:00', updatedAt: '2026-04-02T15:00:00' },
+  { id: 't10', title: 'Review Q2 pricing calendar', description: 'Audit and adjust seasonal pricing across all Mohan units for Q2.', priority: 'medium', status: 'todo', deadline: '2026-04-12T18:00:00', assignee: 'Josh', client: 'Mohan', createdAt: '2026-04-01T10:00:00', updatedAt: '2026-04-01T10:00:00' },
+]
+
+export const DEFAULT_LISTINGS: Listing[] = [
+  { id: 'l1', name: 'Andy — Chiang Mai Villa 1', client: 'Andy', platform: 'airbnb', icalUrl: '', location: 'Chiang Mai', units: 1, status: 'active' },
+  { id: 'l2', name: 'Andy — Chiang Mai Villa 2', client: 'Andy', platform: 'airbnb', icalUrl: '', location: 'Chiang Mai', units: 1, status: 'active' },
+  { id: 'l3', name: 'Andy — Chiang Mai Condo', client: 'Andy', platform: 'airbnb', icalUrl: '', location: 'Chiang Mai', units: 1, status: 'active' },
+  { id: 'l4', name: 'Ella — Bangkok Suite 1', client: 'Ella', platform: 'airbnb', icalUrl: '', location: 'Bangkok', units: 1, status: 'active' },
+  { id: 'l5', name: 'Ella — Bangkok Suite 2', client: 'Ella', platform: 'airbnb', icalUrl: '', location: 'Bangkok', units: 1, status: 'active' },
+  { id: 'l6', name: 'Ella — Bangkok Loft', client: 'Ella', platform: 'booking', icalUrl: '', location: 'Bangkok', units: 1, status: 'active' },
+  { id: 'l7', name: 'Ella — Pattaya Studio', client: 'Ella', platform: 'airbnb', icalUrl: '', location: 'Pattaya', units: 1, status: 'active' },
+  { id: 'l8', name: 'Pati — Phuket Pool Villa', client: 'Pati', platform: 'airbnb', icalUrl: '', location: 'Phuket', units: 1, status: 'active' },
+  { id: 'l9', name: 'Pati — Phuket Beach Condo', client: 'Pati', platform: 'airbnb', icalUrl: '', location: 'Phuket', units: 1, status: 'active' },
+  { id: 'l10', name: 'Joe — Hua Hin Apt 1', client: 'Joe', platform: 'airbnb', icalUrl: '', location: 'Hua Hin', units: 1, status: 'active' },
+  { id: 'l11', name: 'Joe — Hua Hin Apt 2', client: 'Joe', platform: 'booking', icalUrl: '', location: 'Hua Hin', units: 1, status: 'active' },
+  { id: 'l12', name: 'Zareen — Rayong Unit', client: 'Zareen', platform: 'airbnb', icalUrl: '', location: 'Rayong', units: 1, status: 'pending' },
+  { id: 'l13', name: 'Bebie — Krabi Studio', client: 'Bebie', platform: 'airbnb', icalUrl: '', location: 'Krabi', units: 1, status: 'active' },
+  { id: 'l14', name: 'Mohan — Samui Villa 1', client: 'Mohan', platform: 'airbnb', icalUrl: '', location: 'Koh Samui', units: 1, status: 'active' },
+  { id: 'l15', name: 'Mohan — Samui Villa 2', client: 'Mohan', platform: 'airbnb', icalUrl: '', location: 'Koh Samui', units: 1, status: 'active' },
+  { id: 'l16', name: 'Danny — Pattaya Condo', client: 'Danny', platform: 'airbnb', icalUrl: '', location: 'Pattaya', units: 1, status: 'active' },
+  { id: 'l17', name: 'CAD — Bangkok Apt 1', client: 'CAD', platform: 'airbnb', icalUrl: '', location: 'Bangkok', units: 1, status: 'active' },
+  { id: 'l18', name: 'CAD — Bangkok Apt 2', client: 'CAD', platform: 'airbnb', icalUrl: '', location: 'Bangkok', units: 1, status: 'active' },
+  { id: 'l19', name: 'CAD — Bangkok Apt 3', client: 'CAD', platform: 'booking', icalUrl: '', location: 'Bangkok', units: 1, status: 'active' },
+  { id: 'l20', name: 'Yumi — Chiang Rai Cottage', client: 'Yumi', platform: 'airbnb', icalUrl: '', location: 'Chiang Rai', units: 1, status: 'active' },
+  { id: 'l21', name: 'Meeth — Pattaya Studio', client: 'Meeth', platform: 'airbnb', icalUrl: '', location: 'Pattaya', units: 1, status: 'active' },
+]
+
+export const DEFAULT_LEADS: LeadEntry[] = [
+  { id: 'ld1', name: 'Sarah T.', source: 'Instagram DM', status: 'new', value: 45000, notes: 'Has 2 units in Chiang Mai, interested in management.', createdAt: '2026-04-02T10:00:00', updatedAt: '2026-04-02T10:00:00' },
+  { id: 'ld2', name: 'Mark R.', source: 'Referral (Andy)', status: 'contacted', value: 80000, notes: '3 villas in Phuket. Wants full management. Call scheduled Apr 5.', createdAt: '2026-04-01T14:00:00', updatedAt: '2026-04-02T09:00:00' },
+  { id: 'ld3', name: 'Lisa K.', source: 'Facebook Group', status: 'qualified', value: 35000, notes: '1 condo in Bangkok. Ready to onboard.', createdAt: '2026-03-30T11:00:00', updatedAt: '2026-04-01T16:00:00' },
+  { id: 'ld4', name: 'Tom W.', source: 'Website', status: 'proposal', value: 120000, notes: '5-unit portfolio in Samui. Sent pricing proposal.', createdAt: '2026-03-28T09:00:00', updatedAt: '2026-04-02T11:00:00' },
+  { id: 'ld5', name: 'Nina P.', source: 'Referral (Ella)', status: 'new', value: 25000, notes: 'Studio in Hua Hin. First-time host.', createdAt: '2026-04-03T08:00:00', updatedAt: '2026-04-03T08:00:00' },
+  { id: 'ld6', name: 'James L.', source: 'LinkedIn', status: 'lost', value: 60000, notes: 'Went with competitor. Follow up in 3 months.', createdAt: '2026-03-15T10:00:00', updatedAt: '2026-03-29T14:00:00' },
+  { id: 'ld7', name: 'Kai M.', source: 'Instagram DM', status: 'won', value: 55000, notes: 'Signed. 2 units in Pattaya. Onboarding started.', createdAt: '2026-03-20T10:00:00', updatedAt: '2026-04-01T10:00:00' },
 ]
